@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { seedTourState, COMPLETE_STATE } from './helpers.js';
+import { WAYPOINTS, TOUR } from '../../js/data.js';
+
+const COUNT = String(WAYPOINTS.length);
 
 test.describe('complete.html — tour completion page', () => {
   test.beforeEach(async ({ page }) => {
@@ -10,16 +13,21 @@ test.describe('complete.html — tour completion page', () => {
     await expect(page.getByRole('heading', { name: 'Tour Complete!' })).toBeVisible();
   });
 
-  test('subtitle mentions all 4 sites', async ({ page }) => {
-    await expect(page.locator('.completion-sub')).toContainText('4');
+  test('subtitle mentions the number of sites', async ({ page }) => {
+    await expect(page.locator('.completion-sub')).toContainText(`all ${COUNT} heritage sites`);
   });
 
-  test('stat bar shows 4 sites visited', async ({ page }) => {
-    await expect(page.locator('.stat-box').first().locator('.stat-value')).toHaveText('4');
+  test('stat bar shows every site visited', async ({ page }) => {
+    await expect(page.locator('.stat-box').first().locator('.stat-value')).toHaveText(COUNT);
   });
 
-  test('visited list contains exactly 4 items', async ({ page }) => {
-    await expect(page.locator('.completed-item')).toHaveCount(4);
+  test('visited list has one item per stop', async ({ page }) => {
+    await expect(page.locator('.completed-item')).toHaveCount(WAYPOINTS.length);
+  });
+
+  test('shows the tour conclusion', async ({ page }) => {
+    await expect(page.locator('#conclusion-title')).toHaveText(TOUR.conclusion.title);
+    await expect(page.locator('#conclusion-body p').first()).toBeVisible();
   });
 
   test('visited list item 1 is Thomas Fitzgerald Centre', async ({ page }) => {
@@ -34,14 +42,14 @@ test.describe('complete.html — tour completion page', () => {
     await expect(page.locator('.completed-item').nth(2)).toContainText('Sean Wall');
   });
 
-  test('visited list item 4 is Bruff GAA Grounds', async ({ page }) => {
-    await expect(page.locator('.completed-item').nth(3)).toContainText('GAA');
+  test('last visited item is Bruff GAA Grounds', async ({ page }) => {
+    await expect(page.locator('.completed-item').last()).toContainText('GAA');
   });
 
   test('all visited items show a checkmark', async ({ page }) => {
     const checks = page.locator('.check');
-    await expect(checks).toHaveCount(4);
-    for (let i = 0; i < 4; i++) {
+    await expect(checks).toHaveCount(WAYPOINTS.length);
+    for (let i = 0; i < WAYPOINTS.length; i++) {
       await expect(checks.nth(i)).toBeVisible();
     }
   });

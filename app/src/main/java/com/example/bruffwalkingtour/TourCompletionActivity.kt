@@ -46,7 +46,14 @@ class TourCompletionActivity : AppCompatActivity() {
     }
 
     private fun populateSummary() {
-        val waypoints = BruffTourData.getDefaultTour().waypoints
+        val tour = BruffTourData.getDefaultTour()
+        val waypoints = tour.waypoints
+
+        bindTourSection(
+            tour.conclusion,
+            findViewById(R.id.conclusion_title),
+            findViewById(R.id.conclusion_body),
+        )
 
         findViewById<TextView>(R.id.locations_visited_text).text =
             getString(R.string.complete_stat_stops, waypoints.size)

@@ -3,6 +3,8 @@ package com.example.bruffwalkingtour
 data class TourWaypoint(
     val id: String,
     val name: String,
+    /** How to walk here from the previous stop — shown in manual (no-GPS) mode. */
+    val directions: String? = null,
     val description: String,
     val latitude: Double,
     val longitude: Double,
@@ -20,7 +22,17 @@ data class WalkingTour(
     val description: String,
     val waypoints: List<TourWaypoint>,
     val estimatedDurationMinutes: Int,
-    val difficulty: TourDifficulty = TourDifficulty.EASY
+    val difficulty: TourDifficulty = TourDifficulty.EASY,
+    /** Opening text shown on the intro screen, before the list of stops. */
+    val intro: TourSection? = null,
+    /** Closing text shown on the completion screen. */
+    val conclusion: TourSection? = null
+)
+
+/** A titled block of prose; paragraphs in [body] are separated by blank lines. */
+data class TourSection(
+    val title: String,
+    val body: String
 )
 
 enum class TourDifficulty {

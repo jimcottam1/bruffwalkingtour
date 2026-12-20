@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { seedTourState, AT_GAA_STATE } from './helpers.js';
+import { WAYPOINTS } from '../../js/data.js';
 
 test.describe('detail.html — waypoint detail page', () => {
 
@@ -91,7 +92,7 @@ test.describe('detail.html — waypoint detail page', () => {
 
   // ---- GAA Grounds — final waypoint ---------------------------------------
 
-  test.describe('Bruff GAA Grounds (waypoint 4 — final)', () => {
+  test.describe('Bruff GAA Grounds (final waypoint)', () => {
     test.beforeEach(async ({ page }) => {
       await seedTourState(page, AT_GAA_STATE);
       await page.goto('/detail.html?id=bruff_gaa_grounds');
@@ -110,13 +111,13 @@ test.describe('detail.html — waypoint detail page', () => {
       await expect(page).toHaveURL(/complete\.html/);
     });
 
-    test('sessionStorage currentIndex is 4 after clicking complete', async ({ page }) => {
+    test('sessionStorage currentIndex is past the last stop after clicking complete', async ({ page }) => {
       await page.locator('#continue-btn').click();
       await page.waitForURL(/complete\.html/);
       const state = await page.evaluate(() =>
         JSON.parse(sessionStorage.getItem('bruff_tour_state'))
       );
-      expect(state.currentIndex).toBe(4);
+      expect(state.currentIndex).toBe(WAYPOINTS.length);
     });
   });
 });

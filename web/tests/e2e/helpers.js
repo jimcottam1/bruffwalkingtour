@@ -2,6 +2,10 @@
  * Shared helpers for Playwright E2E tests.
  */
 
+import { WAYPOINTS } from '../../js/data.js';
+
+const ALL_IDS = WAYPOINTS.map((wp) => wp.id);
+
 /**
  * Stub map.js so initTourPage() works without a real Leaflet/DOM map.
  * Must be called before page.goto().
@@ -118,25 +122,16 @@ export async function seedTourState(page, state) {
   }, state);
 }
 
-/** Complete-tour sessionStorage state (all 4 visited). */
+/** Complete-tour sessionStorage state (every stop visited). */
 export const COMPLETE_STATE = {
-  currentIndex: 4,
-  visitedIds: [
-    'thomas_fitzgerald_centre',
-    'bruff_catholic_church',
-    'sean_wall_monument',
-    'bruff_gaa_grounds',
-  ],
+  currentIndex: ALL_IDS.length,
+  visitedIds: ALL_IDS,
   lastNotifiedId: null,
 };
 
-/** Mid-walk state: on GAA Grounds (index 3). */
+/** Mid-walk state: on GAA Grounds, the final stop. */
 export const AT_GAA_STATE = {
-  currentIndex: 3,
-  visitedIds: [
-    'thomas_fitzgerald_centre',
-    'bruff_catholic_church',
-    'sean_wall_monument',
-  ],
+  currentIndex: ALL_IDS.length - 1,
+  visitedIds: ALL_IDS.slice(0, -1),
   lastNotifiedId: null,
 };

@@ -6,6 +6,7 @@ import {
   formatDistance,
   formatEta,
   isOutsideBoundary,
+  renderTourSection,
 } from '../js/utils.js';
 import { BOUNDARY } from '../js/data.js';
 
@@ -144,7 +145,7 @@ describe('isOutsideBoundary', () => {
     expect(isOutsideBoundary(BOUNDARY.CENTER_LAT, BOUNDARY.CENTER_LON)).toBe(false);
   });
 
-  it('returns false for all 4 waypoints', () => {
+  it('returns false for every waypoint', () => {
     expect(isOutsideBoundary(52.478689, -8.548776)).toBe(false); // Thomas Fitzgerald
     expect(isOutsideBoundary(52.478558, -8.548009)).toBe(false); // Church
     expect(isOutsideBoundary(52.477636, -8.547905)).toBe(false); // Sean Wall
@@ -169,5 +170,27 @@ describe('isOutsideBoundary', () => {
     const tiny = { CENTER_LAT: 52.477, CENTER_LON: -8.548, WIDTH_KM: 0.1, HEIGHT_KM: 0.1 };
     expect(isOutsideBoundary(52.480, -8.548, tiny)).toBe(true);  // too far north
     expect(isOutsideBoundary(52.477, -8.548, tiny)).toBe(false); // at centre
+  });
+});
+
+describe('renderTourSection', () => {
+  it('fills the title and one <p> per paragraph, then unhides both', () => {
+    const title = document.createElement('p');
+    const body = document.createElement('div');
+    title.hidden = body.hidden = true;
+    renderTourSection({ title: 'Welcome', body: 'One.\n\nTwo <b>.\n' }, title, body);
+    expect(title.textContent).toBe('Welcome');
+    expect([...body.querySelectorAll('p')].map((p) => p.textContent)).toEqual(['One.', 'Two <b>.']);
+    expect(title.hidden).toBe(false);
+    expect(body.hidden).toBe(false);
+  });
+
+  it('leaves the elements hidden when there is no section', () => {
+    const title = document.createElement('p');
+    const body = document.createElement('div');
+    title.hidden = body.hidden = true;
+    renderTourSection(null, title, body);
+    expect(title.hidden).toBe(true);
+    expect(body.hidden).toBe(true);
   });
 });

@@ -70,8 +70,16 @@
 
     <!-- Intro screen -->
     <string name="intro_title">Bruff Heritage Trail</string>
-    <string name="intro_tagline">A self-guided walk through four historic sites in Bruff, Co. Limerick.</string>
+    <string name="intro_tagline">A self-guided walk through fifteen historic sites in Bruff, Co. Limerick.</string>
     <string name="intro_cta">Start the walk</string>
+    <string name="intro_cta_manual">Walk without GPS</string>
+    <!-- Manual (no-GPS) mode -->
+    <string name="manual_mode_badge">Manual mode</string>
+    <string name="manual_next_stop">Stop %1$d of %2$d: %3$s</string>
+    <string name="manual_tap_when_there">Tap here when you\'re there</string>
+    <string name="manual_card_title">Next: %1$s</string>
+    <string name="manual_card_hint_default">Walk to this stop, then tap I\'m here.</string>
+    <string name="manual_im_here">I\'m here</string>
     <string name="intro_highlights_title">On the walk</string>
     <string name="intro_stat_time">90 min</string>
     <string name="intro_stat_stops">%d stops</string>
@@ -94,7 +102,7 @@
 
     <!-- Completion screen -->
     <string name="complete_title">You\'ve walked the trail</string>
-    <string name="complete_subtitle">Four historic sites of Bruff, on foot. We hope you enjoyed the walk.</string>
+    <string name="complete_subtitle">Fifteen historic sites of Bruff, on foot. We hope you enjoyed the walk.</string>
     <string name="complete_stamp">Trail complete</string>
     <string name="complete_summary_title">Where you\'ve been</string>
     <string name="complete_stat_stops">%d stops</string>
@@ -108,11 +116,11 @@
 
     <!-- Help screen -->
     <string name="help_title">How the walk works</string>
-    <string name="help_intro">The Bruff Heritage Trail is a self-guided walk of four historic sites in Bruff, Co. Limerick — about 90 minutes at a relaxed pace.</string>
+    <string name="help_intro">The Bruff Heritage Trail is a self-guided walk of fifteen historic sites in Bruff, Co. Limerick — about 90 minutes at a relaxed pace.</string>
     <string name="help_section_getting_started_title">Getting started</string>
     <string name="help_section_getting_started_body">You need to be in Bruff to begin. If you\'re not there yet, the app shows how far away you are and returns to the home screen after a few seconds — just reopen it once you\'ve arrived.</string>
     <string name="help_section_start_title">While you\'re in Bruff</string>
-    <string name="help_section_start_body">Once you\'re in the area, tap Start the walk. The map shows the four stops and where you are.</string>
+    <string name="help_section_start_body">Once you\'re in the area, tap Start the walk. The map shows the stops and where you are.</string>
     <string name="help_section_route_title">Finding your way</string>
     <string name="help_section_route_body">• The stops are numbered 1–4 — visit them in order.\n• The bar at the bottom of the screen always shows the direction and distance to your next stop, and \"Stop 2 of 4\" at the top tracks your progress.\n• It\'s a short walk in the town centre — head for the next numbered marker.</string>
     <string name="help_section_arrival_title">Arriving at a stop</string>

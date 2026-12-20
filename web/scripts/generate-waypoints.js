@@ -45,6 +45,25 @@ function kotlinDouble(n) {
   return Number.isInteger(n) ? `${n}.0` : String(n);
 }
 
+function kotlinSection(section) {
+  return section
+    ? `TourSection(
+                title = ${kotlinString(section.title)},
+                body = ${kotlinString(section.body)}
+            )`
+    : 'null';
+}
+
+function jsSection(section) {
+  return section
+    ? `{
+    title: ${jsString(section.title)},
+    body:
+      ${jsString(section.body)},
+  }`
+    : 'null';
+}
+
 function generateKotlin(data) {
   const { tour, waypoints } = data;
 
@@ -53,6 +72,7 @@ function generateKotlin(data) {
       (wp) => `                TourWaypoint(
                     id = ${kotlinString(wp.id)},
                     name = ${kotlinString(wp.name)},
+                    directions = ${kotlinNullableString(wp.directions)},
                     description = ${kotlinString(wp.description)},
                     latitude = ${kotlinDouble(wp.latitude)},
                     longitude = ${kotlinDouble(wp.longitude)},
@@ -76,6 +96,8 @@ object BruffTourData {
             description = ${kotlinString(tour.description)},
             estimatedDurationMinutes = ${tour.estimatedDurationMinutes},
             difficulty = TourDifficulty.${tour.difficulty},
+            intro = ${kotlinSection(tour.intro)},
+            conclusion = ${kotlinSection(tour.conclusion)},
             waypoints = listOf(
 ${waypointBlocks}
             )
@@ -93,6 +115,7 @@ function generateJs(data) {
       (wp) => `  {
     id: ${jsString(wp.id)},
     name: ${jsString(wp.name)},
+    directions: ${wp.directions ? jsString(wp.directions) : 'null'},
     description:
       ${jsString(wp.description)},
     historicalInfo:
@@ -132,6 +155,10 @@ export const TOUR = {
   description: ${jsString(tour.description)},
   estimatedDurationMinutes: ${tour.estimatedDurationMinutes},
   difficulty: ${jsString(tour.difficulty)},
+  /** Opening text, shown before the list of stops ({ title, body } or null). */
+  intro: ${jsSection(tour.intro)},
+  /** Closing text, shown on the completion page ({ title, body } or null). */
+  conclusion: ${jsSection(tour.conclusion)},
 };
 
 /** Look up a waypoint by its string ID. Returns null if not found. */

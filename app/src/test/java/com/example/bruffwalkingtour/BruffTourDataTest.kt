@@ -24,6 +24,16 @@ class BruffTourDataTest {
     }
 
     @Test
+    fun getDefaultTour_hasIntroAndConclusion() {
+        val tour = BruffTourData.getDefaultTour()
+        for (section in listOf(tour.intro, tour.conclusion)) {
+            assertNotNull(section)
+            assertTrue(section!!.title.isNotBlank())
+            assertTrue("body should have several paragraphs", section.body.contains("\n\n"))
+        }
+    }
+
+    @Test
     fun getDefaultTour_returnsCorrectDuration() {
         val tour = BruffTourData.getDefaultTour()
         assertEquals(90, tour.estimatedDurationMinutes)
@@ -48,6 +58,17 @@ class BruffTourDataTest {
             "thomas_fitzgerald_centre",
             "bruff_catholic_church",
             "sean_wall_monument",
+            "ric_barracks",
+            "clancys_bar",
+            "odonovans_hall",
+            "church_of_ireland",
+            "de_lacy_castle_site",
+            "the_grove",
+            "dean_cussen_school",
+            "carbery_arms",
+            "adelaide_school",
+            "the_park",
+            "collins_well",
             "bruff_gaa_grounds"
         )
 
@@ -61,6 +82,17 @@ class BruffTourDataTest {
             "Thomas Fitzgerald Centre",
             "Saints Peter and Paul Catholic Church",
             "Sean Wall Monument",
+            "Old RIC Barracks",
+            "Clancy's Bar",
+            "O'Donovan's Hall",
+            "Former Church of Ireland",
+            "The De Lacys of Bruff",
+            "The Grove and Ringfort",
+            "Education in Bruff",
+            "Former Carbery Arms Hotel",
+            "Former Adelaide School",
+            "The Park",
+            "Collins Well, Chapel Lane",
             "Bruff GAA Grounds"
         )
 

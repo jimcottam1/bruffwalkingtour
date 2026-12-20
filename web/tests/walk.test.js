@@ -2,8 +2,12 @@
  * Simulated Walk Test — Bruff Heritage Trail
  *
  * Feeds real GPS coordinates through TourController and utils, simulating
- * a user physically walking from 2 km north of Bruff through all 4 heritage
- * sites in sequence. Proves the complete tour flow end-to-end.
+ * a user physically walking from 2 km north of Bruff through every heritage
+ * site in sequence. Proves the complete tour flow end-to-end.
+ *
+ * The first three stops and the final stop (GAA) use hand-checked fixes; the
+ * stops in between are walked by MIDDLE_STOPS, whose fixes are derived from
+ * each stop's own position and radius — so adding a stop needs no new fixture.
  *
  * Coordinate derivation (all on the same longitude as each target):
  *   1 degree latitude ≈ 111 000 m
@@ -54,7 +58,24 @@ function step(tour, lat, lon) {
 const TF   = WAYPOINTS[0]; // Thomas Fitzgerald Centre   lat 52.478689 lon -8.548776  r=25m
 const CH   = WAYPOINTS[1]; // Church                     lat 52.478558 lon -8.548009  r=20m
 const SW   = WAYPOINTS[2]; // Sean Wall Monument          lat 52.477636 lon -8.547905  r=15m
-const GAA  = WAYPOINTS[3]; // Bruff GAA Grounds           lat 52.476002 lon -8.541206  r=30m
+const GAA  = WAYPOINTS[WAYPOINTS.length - 1]; // Bruff GAA Grounds (final stop) lat 52.476002 lon -8.541206  r=30m
+
+// Every stop between Sean Wall and the GAA grounds, in tour order.
+const MIDDLE_STOPS = WAYPOINTS.slice(3, -1);
+
+/** A fix `metres` due north of a waypoint (1° latitude ≈ 111 000 m). */
+function northOf(wp, metres) {
+  return { lat: wp.latitude + metres / 111000, lon: wp.longitude };
+}
+
+/** Arrive at and advance past every middle stop. */
+function walkMiddleStops(tour) {
+  for (const wp of MIDDLE_STOPS) {
+    const at = northOf(wp, wp.proximityRadius / 2);
+    tour.checkProximity(at.lat, at.lon);
+    tour.markCurrentVisited();
+  }
+}
 
 // Steps 1-2: outside boundary (~2 km north)
 const S1  = { lat: 52.495871, lon: -8.548776 }; // ~1910 m to TF, north of boundary
@@ -282,11 +303,11 @@ describe('simulated walk — complete Bruff Heritage Trail', () => {
       expect(r.arrived.id).toBe('sean_wall_monument');
     });
 
-    it('S13 → markCurrentVisited advances to GAA Grounds (index 3)', () => {
+    it('S13 → markCurrentVisited advances to the Old RIC Barracks (index 3)', () => {
       tour.checkProximity(S13.lat, S13.lon);
       tour.markCurrentVisited();
       expect(tour.getCurrentIndex()).toBe(3);
-      expect(tour.getCurrentWaypoint().id).toBe('bruff_gaa_grounds');
+      expect(tour.getCurrentWaypoint().id).toBe('ric_barracks');
     });
 
     it('sean_wall_monument is marked visited', () => {
@@ -296,13 +317,48 @@ describe('simulated walk — complete Bruff Heritage Trail', () => {
     });
   });
 
-  // ---- Phase 5: Bruff GAA Grounds → tour complete -------------------------
+  // ---- Phase 5: the stops between Sean Wall and the GAA grounds ------------
 
-  describe('phase 5: Bruff GAA Grounds — final waypoint', () => {
+  describe('phase 5: middle stops, from the RIC Barracks to Collins Well', () => {
     beforeEach(() => {
       tour.checkProximity(S6.lat,  S6.lon);  tour.markCurrentVisited();
       tour.checkProximity(S10.lat, S10.lon); tour.markCurrentVisited();
       tour.checkProximity(S13.lat, S13.lon); tour.markCurrentVisited();
+    });
+
+    it('there are 11 of them, ending at Collins Well', () => {
+      expect(MIDDLE_STOPS).toHaveLength(11);
+      expect(MIDDLE_STOPS[0].id).toBe('ric_barracks');
+      expect(MIDDLE_STOPS.at(-1).id).toBe('collins_well');
+    });
+
+    it('each stop: no trigger just outside its radius, arrival just inside, then advance', () => {
+      MIDDLE_STOPS.forEach((wp, i) => {
+        expect(tour.getCurrentWaypoint().id).toBe(wp.id);
+
+        const near = northOf(wp, wp.proximityRadius + 5);
+        expect(step(tour, near.lat, near.lon).arrived, `${wp.id} fired early`).toBeNull();
+
+        const at = northOf(wp, wp.proximityRadius / 2);
+        const r = step(tour, at.lat, at.lon);
+        expect(r.outside, `${wp.id} is outside the boundary`).toBe(false);
+        expect(r.arrived?.id, `${wp.id} did not fire`).toBe(wp.id);
+
+        expect(tour.markCurrentVisited()).toBe(false);
+        expect(tour.getCurrentIndex()).toBe(3 + i + 1);
+      });
+      expect(tour.getCurrentWaypoint().id).toBe('bruff_gaa_grounds');
+    });
+  });
+
+  // ---- Phase 6: Bruff GAA Grounds → tour complete -------------------------
+
+  describe('phase 6: Bruff GAA Grounds — final waypoint', () => {
+    beforeEach(() => {
+      tour.checkProximity(S6.lat,  S6.lon);  tour.markCurrentVisited();
+      tour.checkProximity(S10.lat, S10.lon); tour.markCurrentVisited();
+      tour.checkProximity(S13.lat, S13.lon); tour.markCurrentVisited();
+      walkMiddleStops(tour);
     });
 
     it('S14 — 253 m from GAA (midpoint walk): no trigger', () => {
@@ -338,15 +394,10 @@ describe('simulated walk — complete Bruff Heritage Trail', () => {
       expect(tour.getCurrentWaypoint()).toBeNull();
     });
 
-    it('getVisitedIds contains all 4 waypoints in correct order', () => {
+    it('getVisitedIds contains every waypoint in tour order', () => {
       tour.checkProximity(S16.lat, S16.lon);
       tour.markCurrentVisited();
-      expect(tour.getVisitedIds()).toEqual([
-        'thomas_fitzgerald_centre',
-        'bruff_catholic_church',
-        'sean_wall_monument',
-        'bruff_gaa_grounds',
-      ]);
+      expect(tour.getVisitedIds()).toEqual(WAYPOINTS.map((wp) => wp.id));
     });
 
     it('getDistanceToCurrent returns null when complete', () => {
@@ -411,12 +462,13 @@ describe('simulated walk — complete Bruff Heritage Trail', () => {
       tour.checkProximity(S6.lat,  S6.lon);  tour.markCurrentVisited();
       tour.checkProximity(S10.lat, S10.lon); tour.markCurrentVisited();
       tour.checkProximity(S13.lat, S13.lon); tour.markCurrentVisited();
+      walkMiddleStops(tour);
       tour.checkProximity(S16.lat, S16.lon); tour.markCurrentVisited();
 
       // Simulate navigating to complete.html → new JS context
       const tour2 = new TourController(WAYPOINTS, storage);
       expect(tour2.isComplete()).toBe(true);
-      expect(tour2.getVisitedIds()).toHaveLength(4);
+      expect(tour2.getVisitedIds()).toHaveLength(WAYPOINTS.length);
     });
 
     it('mid-walk state at index 2 is restored correctly', () => {
@@ -436,6 +488,7 @@ describe('simulated walk — complete Bruff Heritage Trail', () => {
       tour.checkProximity(S6.lat,  S6.lon);  tour.markCurrentVisited();
       tour.checkProximity(S10.lat, S10.lon); tour.markCurrentVisited();
       tour.checkProximity(S13.lat, S13.lon); tour.markCurrentVisited();
+      walkMiddleStops(tour);
       tour.checkProximity(S16.lat, S16.lon); tour.markCurrentVisited();
 
       tour.reset();

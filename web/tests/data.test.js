@@ -7,7 +7,7 @@ import {
   getWaypointById,
   getDefaultTour,
 } from '../js/data.js';
-import { isOutsideBoundary } from '../js/utils.js';
+import { haversineDistance, isOutsideBoundary } from '../js/utils.js';
 
 describe('WAYPOINTS', () => {
   it('has at least one waypoint', () => {
@@ -44,11 +44,34 @@ describe('WAYPOINTS', () => {
     }
   });
 
-  it('waypoints are in the correct tour order', () => {
-    expect(WAYPOINTS[0].id).toBe('thomas_fitzgerald_centre');
-    expect(WAYPOINTS[1].id).toBe('bruff_catholic_church');
-    expect(WAYPOINTS[2].id).toBe('sean_wall_monument');
-    expect(WAYPOINTS[3].id).toBe('bruff_gaa_grounds');
+  it("waypoints follow the audio guide's order", () => {
+    expect(WAYPOINTS.map((wp) => wp.id)).toEqual([
+      'thomas_fitzgerald_centre',
+      'bruff_catholic_church',
+      'sean_wall_monument',
+      'ric_barracks',
+      'clancys_bar',
+      'odonovans_hall',
+      'church_of_ireland',
+      'de_lacy_castle_site',
+      'the_grove',
+      'dean_cussen_school',
+      'carbery_arms',
+      'adelaide_school',
+      'the_park',
+      'collins_well',
+      'bruff_gaa_grounds',
+    ]);
+  });
+
+  it("consecutive stops' trigger circles do not overlap", () => {
+    // Otherwise reaching one stop would also count as arriving at the next.
+    for (let i = 0; i < WAYPOINTS.length - 1; i++) {
+      const a = WAYPOINTS[i];
+      const b = WAYPOINTS[i + 1];
+      const gap = haversineDistance(a.latitude, a.longitude, b.latitude, b.longitude);
+      expect(gap, `${a.id} → ${b.id}`).toBeGreaterThan(a.proximityRadius + b.proximityRadius);
+    }
   });
 
   it('Thomas Fitzgerald Centre has a local image path', () => {
@@ -107,6 +130,11 @@ describe('TOUR metadata', () => {
   it('has an id and name', () => {
     expect(TOUR.id).toBeTruthy();
     expect(TOUR.name).toBeTruthy();
+  });
+
+  it.each(['intro', 'conclusion'])('has %s text with a title and paragraphs', (key) => {
+    expect(TOUR[key].title).toBeTruthy();
+    expect(TOUR[key].body.split(/\n\s*\n/).length).toBeGreaterThan(1);
   });
 });
 

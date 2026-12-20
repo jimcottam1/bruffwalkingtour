@@ -19,6 +19,11 @@ the equivalent single source for the *flow logic*.
 | Completion summary | `TourCompletionActivity` | `complete.html` |
 | Help | `HelpActivity` | `help.html` |
 
+The tour's **intro** (shown on the Intro screen above the list of stops) and
+**conclusion** (shown on the Completion screen below the stops visited) come
+from `tour.intro` / `tour.conclusion` in `data/waypoints.yaml`. Each is a
+`title` plus a `body` whose paragraphs are separated by blank lines.
+
 ---
 
 ## States within the live walk
@@ -141,3 +146,17 @@ no direct `startActivity` for completion elsewhere).
 2. No "walked on without continuing" recovery prompt.
 3. Arrival cue is a 15 s banner (no haptic/notification — browser limits).
 4. Completion is re-checked on `pageshow`; acceptable, but keep it single-path.
+
+## Manual mode ("Walk without GPS")
+
+The intro screen offers a second button, **Walk without GPS**, next to the normal start
+button. Manual mode never asks for location permission, never starts location updates
+and skips the boundary gate, so it works anywhere: with no GPS, no signal, or from home.
+The visitor gets each stop in order, showing the stop's `directions` text from
+`data/waypoints.yaml` (how to walk there from the previous stop) and an **I'm here**
+action that opens the stop. Leaving the stop's page moves on to the next one, the same
+as after a GPS arrival. The map shows the stops, centred on the next one, with no
+"you are here" dot.
+
+- Android: `IntroActivity` → `MainActivity` with `EXTRA_MANUAL_MODE`; see `showManualStep()`.
+- Web: `tour.html?mode=manual`, which sets `sessionStorage.bruff_mode = 'manual'` until restart.

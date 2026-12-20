@@ -3,19 +3,20 @@ import { stubMapModule, injectGeoMock, startTourAt } from './helpers.js';
 import { WAYPOINTS } from '../../js/data.js';
 
 /**
- * Full end-to-end walkthrough: start the tour, walk to each of the 4
+ * Full end-to-end walkthrough: start the tour, walk to each of the
  * waypoints in turn (simulated via GPS fixes at each waypoint's exact
  * coordinates), confirm the arrival banner names the correct site at each
  * stop, confirm the detail page shows the correct content, and confirm the
- * tour ends on complete.html with all 4 sites listed as visited.
+ * tour ends on complete.html with every site listed as visited.
  */
-test.describe('full tour walkthrough — visits all 4 waypoints in order', () => {
+test.describe('full tour walkthrough — visits every waypoint in order', () => {
   test.beforeEach(async ({ page }) => {
     await stubMapModule(page);
     await injectGeoMock(page);
   });
 
   test('walking to each waypoint shows the correct arrival banner and detail page', async ({ page }) => {
+    test.setTimeout(60_000); // visits every stop — longer than one page check
     await page.goto('/tour.html');
 
     for (let i = 0; i < WAYPOINTS.length; i++) {
@@ -68,7 +69,7 @@ test.describe('full tour walkthrough — visits all 4 waypoints in order', () =>
       }
     }
 
-    // Tour completion page lists all 4 sites as visited, in order
+    // Tour completion page lists every site as visited, in order
     await expect(page.locator('.completed-item')).toHaveCount(WAYPOINTS.length);
     for (let i = 0; i < WAYPOINTS.length; i++) {
       await expect(page.locator('.completed-item').nth(i)).toContainText(WAYPOINTS[i].name);

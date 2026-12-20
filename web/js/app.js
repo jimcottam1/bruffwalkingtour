@@ -3,7 +3,7 @@
  * This is the only module that touches the DOM directly (apart from map.js).
  */
 
-import { WAYPOINTS, BOUNDARY, getWaypointById } from './data.js';
+import { WAYPOINTS, BOUNDARY, TOUR, getWaypointById } from './data.js';
 import {
   haversineDistance,
   bearingDeg,
@@ -11,6 +11,7 @@ import {
   formatDistance,
   formatEta,
   isOutsideBoundary,
+  renderTourSection,
 } from './utils.js';
 import { TourController } from './tour.js';
 import { LocationService } from './location.js';
@@ -31,6 +32,8 @@ const ACCURACY_THRESHOLD_M = 50;
 // re-gate the user on every single stop. Cleared on restart (index.html's
 // Start button, complete.html's restart button).
 const GATE_PASSED_KEY = 'bruff_gate_passed';
+// 'manual' when the visitor chose "Walk without GPS" on the intro page.
+export const MODE_KEY = 'bruff_mode';
 
 // How long the "outside Bruff" gate message stays up before automatically
 // returning to the intro screen, rather than leaving the user stuck on it.
@@ -60,6 +63,13 @@ export function initTourPage() {
   const gateStatus    = document.getElementById('gate-status');
   const gateDistance  = document.getElementById('gate-distance');
   const startBtn      = document.getElementById('start-tour-btn');
+
+  // Manual mode ("Walk without GPS"): no location, no boundary gate. The
+  // visitor follows each stop's written directions and taps when they get there.
+  if (new URLSearchParams(window.location.search).get('mode') === 'manual') {
+    sessionStorage.setItem(MODE_KEY, 'manual');
+  }
+  const manual = sessionStorage.getItem(MODE_KEY) === 'manual';
 
   // The map/route/navigation stay dormant — nothing is drawn or fetched from
   // OSRM — until the user confirms via the gate that they're inside the tour
@@ -94,7 +104,7 @@ export function initTourPage() {
 
     _refreshMarkers(tour);
 
-    // No route line: the four stops are numbered and metres apart in the town
+    // No route line: the stops are numbered and close together in the town
     // centre, and the nav bar gives the live bearing + distance to the next one.
 
     // Render immediately from the fix that got us here, rather than waiting
@@ -105,6 +115,35 @@ export function initTourPage() {
     // into the service-worker cache so the map keeps working if signal drops
     // mid-walk and repeat visits make ~no tile requests.
     prewarmTourTiles();
+  }
+
+  if (manual) {
+    startTour(null);
+    if (gpsBadge) gpsBadge.textContent = 'Manual mode';
+
+    const renderManualStep = () => {
+      const wp = tour.getCurrentWaypoint();
+      if (!wp) return;
+      navText.textContent =
+        `Next stop ${tour.getCurrentIndex() + 1} of ${WAYPOINTS.length}: ${wp.name}`;
+      distText.textContent = wp.directions ?? '';
+      arrivalLink.textContent = `I'm at ${wp.name} — open this stop`;
+      arrivalLink.href = `detail.html?id=${wp.id}`;
+      arrivalBanner.hidden = false;
+      panTo(wp.latitude, wp.longitude);
+    };
+    renderManualStep();
+
+    // Coming back from a stop's page: move the map on to the next stop.
+    window.addEventListener('pageshow', () => {
+      if (tour.isComplete()) {
+        window.location.replace('complete.html');
+        return;
+      }
+      _refreshMarkers(tour);
+      renderManualStep();
+    });
+    return;
   }
 
   if (startBtn) startBtn.addEventListener('click', () => startTour(lastFix));
@@ -386,6 +425,11 @@ export function initCompletePage() {
   const shareBtn   = document.getElementById('share-btn');
   const restartBtn = document.getElementById('restart-btn');
 
+  for (const id of ['sites-count', 'sites-visited-stat']) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = WAYPOINTS.length;
+  }
+
   // Render the visited waypoints summary
   WAYPOINTS.forEach((wp, i) => {
     const li = document.createElement('li');
@@ -395,9 +439,16 @@ export function initCompletePage() {
     list.appendChild(li);
   });
 
+  renderTourSection(
+    TOUR.conclusion,
+    document.getElementById('conclusion-title'),
+    document.getElementById('conclusion-body'),
+  );
+
   restartBtn.addEventListener('click', () => {
     tour.reset();
     sessionStorage.removeItem(GATE_PASSED_KEY);
+    sessionStorage.removeItem(MODE_KEY);
     window.location.href = 'index.html';
   });
 
@@ -408,7 +459,7 @@ export function initCompletePage() {
       navigator
         .share({
           title: 'Bruff Heritage Trail',
-          text: "I've just completed the Bruff Heritage Trail — 4 historic sites in Bruff, Co. Limerick!",
+          text: `I've just completed the Bruff Heritage Trail — ${WAYPOINTS.length} historic sites in Bruff, Co. Limerick!`,
           url: window.location.origin + '/index.html',
         })
         .catch(() => {}); // User cancelled — ignore

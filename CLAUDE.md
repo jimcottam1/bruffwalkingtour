@@ -1,6 +1,6 @@
 # Bruff Heritage Trail
 
-Self-guided walking tour of four heritage sites in Bruff, Co. Limerick. Two apps
+Self-guided walking tour of fifteen heritage sites in Bruff, Co. Limerick. Two apps
 that must behave the same:
 
 - `app/` — Android (Kotlin, OSMDroid map, FusedLocationProvider, minSdk 24)
@@ -49,6 +49,8 @@ pixels, not the scaled preview.
 
 - The boundary gate is **hard**: no "start anyway" in release builds. Debug builds
   only: long-press the gate message to skip it. Don't reintroduce a bypass.
+  The one deliberate exception is **manual mode** ("Walk without GPS" on the intro),
+  which uses no location at all; see `docs/APP_FLOW.md`.
 - Every Android screen has an **Exit** action (`ExitHelper`); mid-walk it asks
   whether to start over or keep the place.
 - The launcher/splash/logo art is one church drawing kept in step across the

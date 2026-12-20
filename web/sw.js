@@ -11,7 +11,10 @@
 // v3: route line + routing.js removed from the app shell.
 // v4: placeholder.jpg now exists (its absence made cache.addAll — and so the
 //     whole service-worker install — fail); hard location gate; church icons.
-const CACHE_VERSION = 'v4';
+// v5: apple-touch-icon + iOS standalone-mode meta tags added to all pages.
+// v6: tour intro (index) and conclusion (complete) text; 11 more stops;
+//     manual (no-GPS) mode.
+const CACHE_VERSION = 'v6';
 const APP_CACHE  = `bruff-app-${CACHE_VERSION}`;
 const TILE_CACHE = `bruff-tiles-${CACHE_VERSION}`;
 // Big enough to hold the whole fixed tour area (z15–18 over ~1.5×3 km, a few

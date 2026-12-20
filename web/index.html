@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="A guided walking tour of Bruff town's most historic heritage sites in Co. Limerick, Ireland.">
   <meta name="theme-color" content="#c8922a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bruff Tour">
   <title>Bruff Heritage Trail</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
@@ -25,7 +28,7 @@
         <div class="stat-label">Minutes</div>
       </div>
       <div class="stat-box">
-        <div class="stat-value" id="locations-stat">4</div>
+        <div class="stat-value" id="locations-stat">15</div>
         <div class="stat-label">Locations</div>
       </div>
       <div class="stat-box">
@@ -33,6 +36,9 @@
         <div class="stat-label">Difficulty</div>
       </div>
     </div>
+
+    <p class="section-title" id="intro-title" hidden></p>
+    <div class="tour-story" id="intro-body" hidden></div>
 
     <p class="section-title">Tour Highlights</p>
     <ul class="highlight-list" id="highlight-list"></ul>
@@ -49,10 +55,23 @@
     <a href="tour.html" class="cta-btn" id="start-btn">
       Begin Your Bruff Heritage Adventure
     </a>
+    <a href="tour.html?mode=manual" class="cta-btn cta-btn-secondary" id="manual-btn">
+      Walk without GPS
+    </a>
+    <p style="font-size:0.78rem;color:var(--color-text-muted);margin-top:6px;text-align:center;">
+      No GPS or signal? Follow written directions and tap when you reach each stop.
+    </p>
   </main>
 
   <script type="module">
-    import { WAYPOINTS } from './js/data.js';
+    import { WAYPOINTS, TOUR } from './js/data.js';
+    import { renderTourSection } from './js/utils.js';
+
+    renderTourSection(
+      TOUR.intro,
+      document.getElementById('intro-title'),
+      document.getElementById('intro-body'),
+    );
 
     document.getElementById('locations-stat').textContent = WAYPOINTS.length;
 
@@ -86,10 +105,14 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
     // Clear any previous session so the tour always starts fresh from the intro
-    document.getElementById('start-btn').addEventListener('click', () => {
+    function freshTour(mode) {
       sessionStorage.removeItem('bruff_tour_state');
       sessionStorage.removeItem('bruff_gate_passed');
-    });
+      if (mode) sessionStorage.setItem('bruff_mode', mode);
+      else sessionStorage.removeItem('bruff_mode');
+    }
+    document.getElementById('start-btn').addEventListener('click', () => freshTour(null));
+    document.getElementById('manual-btn').addEventListener('click', () => freshTour('manual'));
   </script>
 </body>
 </html>

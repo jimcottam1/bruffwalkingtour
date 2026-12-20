@@ -4,8 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#c8922a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bruff Tour">
   <title>Tour Complete &mdash; Bruff Heritage Trail</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/pages.css">
 </head>
@@ -15,13 +19,13 @@
       <div class="completion-icon" aria-hidden="true">&#127942;</div>
       <h1 class="completion-title">Tour Complete!</h1>
       <p class="completion-sub">
-        You&rsquo;ve explored all 4 heritage sites of Bruff, Co. Limerick.
+        You&rsquo;ve explored all <span id="sites-count">15</span> heritage sites of Bruff, Co. Limerick.
       </p>
     </div>
 
     <div class="stats-bar" aria-label="Tour summary">
       <div class="stat-box">
-        <div class="stat-value">4</div>
+        <div class="stat-value" id="sites-visited-stat">15</div>
         <div class="stat-label">Sites visited</div>
       </div>
       <div class="stat-box">
@@ -36,6 +40,9 @@
 
     <p class="section-title">You discovered</p>
     <ul id="visited-list" aria-label="Visited heritage sites"></ul>
+
+    <p class="section-title" id="conclusion-title" hidden></p>
+    <div class="tour-story" id="conclusion-body" hidden></div>
 
     <!-- Share button — shown only if Web Share API is available (set in app.js) -->
     <button id="share-btn" class="cta-btn" hidden>Share Your Achievement</button>

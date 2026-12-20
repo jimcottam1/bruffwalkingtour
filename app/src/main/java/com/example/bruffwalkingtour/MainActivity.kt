@@ -44,6 +44,8 @@ import android.widget.ImageView
 class MainActivity : AppCompatActivity() {
     
     companion object {
+        /** Boolean extra: run the walk without GPS ("Walk without GPS" on the intro). */
+        const val EXTRA_MANUAL_MODE = "manual_mode"
         // Sean Wall Monument centered boundary constants
         private const val SEAN_WALL_CENTER_LAT = 52.47785299293757
         private const val SEAN_WALL_CENTER_LON = -8.54801677334652
@@ -125,6 +127,8 @@ class MainActivity : AppCompatActivity() {
     // next location update; restored by tapping recenterButton.
     private var followMode = true
     private var tourStarted = false
+    /** "Walk without GPS": no location, no gate — see showManualStep(). */
+    private var manualMode = false
     // Consecutive gate updates reporting "outside the area", so a couple of
     // noisy edge-of-boundary fixes don't bounce the user back to the intro.
     private var consecutiveOutsideGateFixes = 0
@@ -176,8 +180,12 @@ class MainActivity : AppCompatActivity() {
         hideArrivalCard()
         hideMovedOnChip()
         if (!wasLastWaypoint) {
-            currentLocation?.let { location -> updateNavigationInstructions(location) }
-            updateAllWaypointMarkers()
+            if (manualMode) {
+                showManualStep()
+            } else {
+                currentLocation?.let { location -> updateNavigationInstructions(location) }
+                updateAllWaypointMarkers()
+            }
         }
         // Completion is driven solely by the tourCompleted observer, which
         // moveToNextWaypoint() triggers when stepping past the final stop.
@@ -219,6 +227,7 @@ class MainActivity : AppCompatActivity() {
         purgeStaleBlockedTileCache()
 
         setContentView(R.layout.activity_main)
+        manualMode = intent.getBooleanExtra(EXTRA_MANUAL_MODE, false)
 
         // Simple startup confirmation
         LogUtils.d("BruffTour", "MainActivity started successfully")
@@ -243,6 +252,14 @@ class MainActivity : AppCompatActivity() {
                 LogUtils.d("MainActivity", "Stale tour session — asking resume vs start over")
                 promptResumeOrRestart()
             }
+        } else if (manualMode) {
+            startTour()
+        }
+
+        // Manual mode never asks for location and has no gate to time out.
+        if (manualMode) {
+            LogUtils.d("MainActivity", "onCreate completed (manual mode)")
+            return
         }
         requestLocationPermissions()
 
@@ -280,6 +297,10 @@ class MainActivity : AppCompatActivity() {
             .setPositiveButton(getString(R.string.resume_continue)) { _, _ -> startTour() }
             .setNegativeButton(getString(R.string.resume_start_over)) { _, _ ->
                 locationService.clearSavedProgress()
+                if (manualMode) {
+                    startTour()
+                    return@setNegativeButton
+                }
                 // Let the gate take over — it auto-starts once a fix confirms
                 // we're inside the area (or immediately if there's no fix yet).
                 updateGateState(locationService.outsideTourArea.value)
@@ -310,6 +331,33 @@ class MainActivity : AppCompatActivity() {
         locationService.beginTourSession()
         addTourBoundaryToMap()
         prewarmTourTilesOnce()
+        if (manualMode) showManualStep()
+    }
+
+    /**
+     * Manual mode: point the visitor at the current stop — its written
+     * directions on the arrival card, an "I'm here" button that opens the
+     * stop, and the map centred on it. Treated as arrived, so backing out of
+     * the stop's screen moves on just as it does after a GPS arrival.
+     */
+    private fun showManualStep() {
+        val wp = locationService.getCurrentWaypoint() ?: return
+        val total = currentTour?.waypoints?.size ?: return
+        nearbyWaypoint = wp
+        gpsAccuracyText.text = getString(R.string.manual_mode_badge)
+        navArrow.setImageResource(R.drawable.ic_nav_dot)
+        navArrow.rotation = 0f
+        navigationInstructionText.text = getString(
+            R.string.manual_next_stop, locationService.getCurrentWaypointIndex() + 1, total, wp.name,
+        )
+        distanceInfoText.text = getString(R.string.manual_tap_when_there)
+        arrivalCardTitle.text = getString(R.string.manual_card_title, wp.name)
+        arrivalCardHint.text = wp.directions ?: getString(R.string.manual_card_hint_default)
+        findViewById<Button>(R.id.arrival_card_button).setText(R.string.manual_im_here)
+        refreshArrivalListenVisibility()
+        arrivalCard.visibility = View.VISIBLE
+        mapView.controller.animateTo(GeoPoint(wp.latitude, wp.longitude), 17.5, 800L)
+        updateAllWaypointMarkers()
     }
 
     /**
@@ -542,6 +590,9 @@ class MainActivity : AppCompatActivity() {
         })
         
         locationService.nearbyWaypoint.observe(this, Observer { waypoint ->
+            // Manual mode drives the card itself (showManualStep); the service's
+            // "cleared" updates would otherwise hide it as soon as it appears.
+            if (manualMode) return@Observer
             nearbyWaypoint = waypoint
             if (waypoint != null) {
                 // Reaching a stop is the payoff moment — make it hard to miss:
@@ -602,7 +653,7 @@ class MainActivity : AppCompatActivity() {
             locationService.setCurrentTour(tour)
             addWaypointMarkersToMap(tour.waypoints)
             updateAllWaypointMarkers() // also seeds the "Stop N of M" chip
-            // No route line drawn: the four stops are numbered and metres apart
+            // No route line drawn: the stops are numbered and close together
             // in the town centre, and the bottom bar gives the live bearing +
             // distance to the next one. A drawn line would be an OSRM *car*
             // route (the public server has no walking profile) — misleading for
@@ -1119,9 +1170,11 @@ class MainActivity : AppCompatActivity() {
         // Refresh map display to ensure proper state after returning from other activities
         mapView.invalidate()
         
-        // Restart location updates when resuming
-        LogUtils.d("MainActivity", "onResume: restarting location updates")
-        locationService.startLocationUpdates()
+        // Restart location updates when resuming (never in manual mode)
+        if (!manualMode) {
+            LogUtils.d("MainActivity", "onResume: restarting location updates")
+            locationService.startLocationUpdates()
+        }
         
         // Force a navigation refresh when resuming
         currentLocation?.let { location ->

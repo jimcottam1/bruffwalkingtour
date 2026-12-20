@@ -58,6 +58,16 @@ class IntroActivity : AppCompatActivity() {
             finish() // Close intro so user can't go back to it
         }
 
+        // Manual mode: no location permission, no boundary gate — the visitor
+        // follows each stop's written directions and taps "I'm here".
+        findViewById<TextView>(R.id.start_manual_text).setOnClickListener {
+            startActivity(
+                Intent(this@IntroActivity, MainActivity::class.java)
+                    .putExtra(MainActivity.EXTRA_MANUAL_MODE, true),
+            )
+            finish()
+        }
+
         findViewById<TextView>(R.id.help_link).setOnClickListener {
             startActivity(Intent(this, HelpActivity::class.java))
         }
@@ -73,7 +83,14 @@ class IntroActivity : AppCompatActivity() {
     }
 
     private fun populateHighlights() {
-        val waypoints = BruffTourData.getDefaultTour().waypoints
+        val tour = BruffTourData.getDefaultTour()
+        val waypoints = tour.waypoints
+
+        bindTourSection(
+            tour.intro,
+            findViewById(R.id.intro_title),
+            findViewById(R.id.intro_body),
+        )
 
         findViewById<TextView>(R.id.locations_count_text).text =
             getString(R.string.intro_stat_stops, waypoints.size)

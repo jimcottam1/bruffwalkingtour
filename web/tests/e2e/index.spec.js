@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { WAYPOINTS, TOUR } from '../../js/data.js';
 
 test.describe('index.html — intro page', () => {
   test.beforeEach(async ({ page }) => {
@@ -23,9 +24,14 @@ test.describe('index.html — intro page', () => {
     await expect(boxes.first().locator('.stat-label')).toContainText('Minutes');
   });
 
-  test('stat bar shows 4 locations', async ({ page }) => {
+  test('stat bar shows the number of locations', async ({ page }) => {
     const boxes = page.locator('.stat-box');
-    await expect(boxes.nth(1).locator('.stat-value')).toHaveText('4');
+    await expect(boxes.nth(1).locator('.stat-value')).toHaveText(String(WAYPOINTS.length));
+  });
+
+  test('shows the tour intro', async ({ page }) => {
+    await expect(page.locator('#intro-title')).toHaveText(TOUR.intro.title);
+    await expect(page.locator('#intro-body p').first()).toBeVisible();
   });
 
   test('stat bar shows Easy difficulty', async ({ page }) => {
@@ -33,8 +39,8 @@ test.describe('index.html — intro page', () => {
     await expect(boxes.nth(2).locator('.stat-value')).toContainText('Easy');
   });
 
-  test('lists exactly 4 tour highlights', async ({ page }) => {
-    await expect(page.locator('.highlight-item')).toHaveCount(4);
+  test('lists one highlight per stop', async ({ page }) => {
+    await expect(page.locator('.highlight-item')).toHaveCount(WAYPOINTS.length);
   });
 
   test('highlight 1 is Thomas Fitzgerald Centre', async ({ page }) => {
@@ -49,8 +55,8 @@ test.describe('index.html — intro page', () => {
     await expect(page.locator('.highlight-item').nth(2)).toContainText('Sean Wall');
   });
 
-  test('highlight 4 is Bruff GAA Grounds', async ({ page }) => {
-    await expect(page.locator('.highlight-item').nth(3)).toContainText('GAA');
+  test('last highlight is Bruff GAA Grounds', async ({ page }) => {
+    await expect(page.locator('.highlight-item').last()).toContainText('GAA');
   });
 
   test('start button links to tour.html', async ({ page }) => {

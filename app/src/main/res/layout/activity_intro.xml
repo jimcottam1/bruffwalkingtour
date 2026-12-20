@@ -96,7 +96,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="@style/TextAppearance.Bruff.StatValue"
-                            tools:text="4 stops" />
+                            tools:text="15 stops" />
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -124,6 +124,27 @@
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
+                android:id="@+id/intro_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:layout_marginBottom="@dimen/space_sm"
+                android:textAppearance="@style/TextAppearance.Bruff.Headline"
+                android:visibility="gone"
+                tools:text="Title"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/intro_body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingMultiplier="1.2"
+                android:textAppearance="@style/TextAppearance.Bruff.Body"
+                android:visibility="gone"
+                tools:text="Body text"
+                tools:visibility="visible" />
+
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_lg"
@@ -146,7 +167,18 @@
         android:id="@+id/start_tour_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/screen_margin"
+        android:layout_marginHorizontal="@dimen/screen_margin"
+        android:layout_marginTop="@dimen/screen_margin"
         android:text="@string/intro_cta" />
+
+    <!-- No GPS or signal: follow written directions, tap at each stop -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/start_manual_text"
+        style="@style/Widget.Bruff.Button.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_margin"
+        android:layout_marginBottom="@dimen/space_sm"
+        android:text="@string/intro_cta_manual" />
 
 </LinearLayout>

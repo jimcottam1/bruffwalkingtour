@@ -119,7 +119,7 @@ class TourStateTest {
     }
 
     @Test
-    fun walkingThroughAllFourWaypoints_correctSequence() {
+    fun walkingThroughAllWaypoints_correctSequence() {
         val visited = mutableListOf<String>()
         visited.add(state.getCurrentWaypoint()!!.id)
 
@@ -132,6 +132,17 @@ class TourStateTest {
             "thomas_fitzgerald_centre",
             "bruff_catholic_church",
             "sean_wall_monument",
+            "ric_barracks",
+            "clancys_bar",
+            "odonovans_hall",
+            "church_of_ireland",
+            "de_lacy_castle_site",
+            "the_grove",
+            "dean_cussen_school",
+            "carbery_arms",
+            "adelaide_school",
+            "the_park",
+            "collins_well",
             "bruff_gaa_grounds"
         ), visited)
     }

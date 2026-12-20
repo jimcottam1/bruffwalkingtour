@@ -47,7 +47,7 @@ function yamlScalar(value) {
 function yamlBlockScalar(text, indent) {
   const pad = ' '.repeat(indent);
   const lines = String(text).replace(/\n+$/, '').split('\n');
-  return lines.map((line) => `${pad}${line}`).join('\n');
+  return lines.map((line) => (line ? `${pad}${line}` : '')).join('\n');
 }
 
 export function serializeWaypointsYaml({ tour, boundary, waypoints }) {
@@ -59,6 +59,19 @@ export function serializeWaypointsYaml({ tour, boundary, waypoints }) {
   lines.push(`  description: ${yamlScalar(tour.description)}`);
   lines.push(`  estimatedDurationMinutes: ${tour.estimatedDurationMinutes}`);
   lines.push(`  difficulty: ${yamlScalar(tour.difficulty)}`);
+  // Keep the intro/conclusion text when the admin GUI saves the file.
+  const sections = [
+    ['intro', '# Shown on the opening screen, before the list of stops.'],
+    ['conclusion', '# Shown on the finishing screen, after the list of stops visited.'],
+  ];
+  for (const [key, comment] of sections) {
+    if (!tour[key]) continue;
+    lines.push(`  ${comment}`);
+    lines.push(`  ${key}:`);
+    lines.push(`    title: ${yamlScalar(tour[key].title)}`);
+    lines.push('    body: |');
+    lines.push(yamlBlockScalar(tour[key].body, 6));
+  }
   lines.push('');
 
   lines.push('# Rectangular geo-fence centred on Sean Wall Monument.');
@@ -73,6 +86,10 @@ export function serializeWaypointsYaml({ tour, boundary, waypoints }) {
   waypoints.forEach((wp, index) => {
     lines.push(`  - id: ${yamlScalar(wp.id)}`);
     lines.push(`    name: ${yamlScalar(wp.name)}`);
+    if (wp.directions) {
+      lines.push('    directions: |');
+      lines.push(yamlBlockScalar(wp.directions, 6));
+    }
     lines.push('    description: |');
     lines.push(yamlBlockScalar(wp.description, 6));
     lines.push('    historicalInfo: |');

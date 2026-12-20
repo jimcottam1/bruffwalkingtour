@@ -263,7 +263,7 @@ class ProximityLogicTest {
 
     @Test
     fun bruffGAAGrounds_radius30m_insideAt29m() {
-        repeat(3) { proximity.moveToNext() }
+        repeat(proximity.waypoints.size - 1) { proximity.moveToNext() }
         assertEquals("bruff_gaa_grounds", proximity.getCurrentWaypoint()?.id)
         proximity.checkProximity(29f)
         assertNotNull(proximity.nearbyWaypoint)
@@ -272,7 +272,7 @@ class ProximityLogicTest {
 
     @Test
     fun bruffGAAGrounds_radius30m_outsideAt31m() {
-        repeat(3) { proximity.moveToNext() }
+        repeat(proximity.waypoints.size - 1) { proximity.moveToNext() }
         proximity.checkProximity(31f)
         assertNull(proximity.nearbyWaypoint)
     }

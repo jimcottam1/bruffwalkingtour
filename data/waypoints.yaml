@@ -16,6 +16,28 @@ tour:
   description: Discover the rich history and beautiful architecture of Bruff town
   estimatedDurationMinutes: 90
   difficulty: EASY
+  # Shown on the opening screen, before the list of stops.
+  intro:
+    title: Welcome to Bruff
+    body: |
+      Bruff lies in the heart of County Limerick, in the fertile Golden Vale of Munster. Its name comes from the Irish Brú na Déise, the fort of the Déise. They were an ancient people best remembered in County Waterford, but a branch of them settled in east Limerick. Here their territory was the Déise Bheag, the "little" Déise, while Waterford's was the Déise Mhór, the "great" one.
+
+      Brú can also mean a palace or a place of importance. That high-status dwelling is thought to have stood at the large ringfort that survives today in the Grove, beside the Morningstar River.
+
+      Bruff has played its part in Irish history, but it is best known abroad as the ancestral home of the Fitzgerald Kennedys. In 1852 Thomas Fitzgerald left his home near Bruff for Boston. His great-grandson, John Fitzgerald Kennedy, became the 35th President of the United States.
+
+      The walk begins at the northern end of the town, beside the Community Café, where an information panel tells the Fitzgerald story.
+  # Shown on the finishing screen, after the list of stops visited.
+  conclusion:
+    title: Before you go
+    body: |
+      That brings the Bruff Heritage Trail to an end. The Community Café, where the walk began, is a good place for a well-earned break.
+
+      If you have time, Lough Gur is only a short drive north of the town. It is one of Ireland's most important and beautiful archaeological landscapes. Old Irish Ways at Caherguillamore holds a collection of everyday Irish objects from the last hundred years.
+
+      For events and more on the history of Bruff, visit visitbruff.com.
+
+      Go n-éirí an bóthar leat: may the road rise to meet you.
 
 # Rectangular geo-fence centred on Sean Wall Monument.
 boundary:
@@ -27,6 +49,8 @@ boundary:
 waypoints:
   - id: thomas_fitzgerald_centre
     name: Thomas Fitzgerald Centre
+    directions: |
+      Start at the northern end of the town, across the road from the Community Café. The information panel and the Thomas Fitzgerald Centre, the old courthouse, are side by side.
     description: |
       Heritage center housed in a former courthouse from 1926, dedicated to the Kennedy family connection to Bruff.
     historicalInfo: |
@@ -39,6 +63,8 @@ waypoints:
 
   - id: bruff_catholic_church
     name: Saints Peter and Paul Catholic Church
+    directions: |
+      Cross back over the road to the Church of Saints Peter and Paul.
     description: |
       Gothic Revival church built 1828-1833 by Rev. Dr. Andrew Ryan and completed by Dean Patrick MacNamara. Features octagonal limestone spire, snecked limestone walls, and exemplifies the emerging confidence of the Irish Catholic Church after Emancipation.
     historicalInfo: |
@@ -51,6 +77,8 @@ waypoints:
 
   - id: sean_wall_monument
     name: Sean Wall Monument
+    directions: |
+      The monument stands across the road from the church.
     description: |
       Portland stone memorial designed by sculptor Albert Power and carved by Leo Broe. Depicts an IRA Volunteer in belted trench coat, commemorating Brigadier Sean Wall and the East Limerick Brigade. Unveiled by President Sean T. O'Kelly in 1952 after 25 years of fundraising.
     historicalInfo: |
@@ -61,8 +89,204 @@ waypoints:
     imageUrl: "https://www.buildingsofireland.ie/building-images-iiif/niah/images/survey_specific/original/21803004_3.jpg"
     localImage: null
 
+  - id: ric_barracks
+    name: Old RIC Barracks
+    directions: |
+      Walk south down Main Street to the large building on your right, the former RIC barracks.
+    description: |
+      Large former Royal Irish Constabulary barracks of the 1870s, the base for police and military in the area during the War of Independence. Now private housing.
+    historicalInfo: |
+      In 1870 the Earl of Limerick leased this plot to the Constabulary Force of Ireland, and the barracks was finished in 1876. It is three storeys over a basement and housed around twenty men, along with a sergeant and a district inspector and his family. Its design is unusual for an Irish town, and local legend says the plans were mixed up with those for a barracks in India. In fact it is one of three similar barracks in the area; the others are in New Pallas Grean and Tipperary town.
+
+      During the War of Independence it was the centre of British police and military activity around Bruff. The raid on an IRA fundraising dance at nearby Caherguillamore House on St Stephen's Night 1920 was planned here. Five IRA men were killed and many of the dancers were badly beaten.
+
+      After the Anglo-Irish Treaty the RIC left Bruff in January 1922, and the building reopened as Bruff Garda Station that September. It remained a Garda station until 1997, when a new station was built, and it is now private housing.
+    latitude: 52.476991
+    longitude: -8.547965
+    proximityRadius: 12
+    imageUrl: "https://www.buildingsofireland.ie/building-images-iiif/niah/images/survey_specific/original/21803006_1.jpg"
+    localImage: null
+
+  - id: clancys_bar
+    name: "Clancy's Bar"
+    directions: |
+      Carry on a short way down the same side of the street to Clancy's Bar.
+    description: |
+      A plaque outside marks the friendship between James Joyce and George Clancy, born near Bruff, who became Mayor of Limerick and was killed in 1921.
+    historicalInfo: |
+      George Clancy was born in Grange, just outside Bruff, and studied at University College Dublin alongside James Joyce from around 1900. He is generally taken to be the model for Davin, the gentle country student in Joyce's A Portrait of the Artist as a Young Man. Joyce later said Clancy was the only one of his university friends who called him by his first name.
+
+      Clancy was active in the Gaelic League, the GAA, the Irish Volunteers and Sinn Féin. He was elected Mayor of Limerick in 1921, and on the night of 7 March 1921 he and former mayor Michael O'Callaghan were shot dead in their homes by Crown forces. He was about forty years old.
+    latitude: 52.47678
+    longitude: -8.54793
+    proximityRadius: 10
+    imageUrl: ""
+    localImage: null
+
+  - id: odonovans_hall
+    name: "O'Donovan's Hall"
+    directions: |
+      A little further on, opposite the old Bank of Ireland, is O'Donovan's Hall.
+    description: |
+      Early 1900s hall, opposite the old Bank of Ireland, where the composer Seán Ó Riada first performed in public. Once a cinema, then a dance hall for all of east Limerick.
+    historicalInfo: |
+      A plaque in Irish records that Seán Ó Riada played in public for the first time in this hall. It was unveiled in 1995 by his sister, Louise Verling. Ó Riada became the leading Irish composer of the 20th century and did more than anyone to spark the revival of traditional music in the 1960s.
+
+      His father was the Garda sergeant in Bruff, and the young Seán had his first music lessons from the FCJ nuns at the convent here. His debut was at a two-night variety concert held to raise funds for the Sean Wall memorial. He was nervous and needed coaxing onto the stage, but he gave a half-hour solo on both nights, playing classical and traditional pieces.
+
+      The hall was built in the early 1900s and showed silent films until 1926. That year a fire in a hall in Drumcollogher, in west Limerick, killed 48 people, and cinemas were closed. O'Donovan's then became a dance hall, and people cycled long distances from all over east Limerick to dance here.
+    latitude: 52.47652
+    longitude: -8.54792
+    proximityRadius: 10
+    imageUrl: ""
+    localImage: null
+
+  - id: church_of_ireland
+    name: Former Church of Ireland
+    directions: |
+      Continue down Main Street to the former Church of Ireland and its tall spire.
+    description: |
+      Former Church of Ireland church with a tall limestone spire, where Daniel O'Connell is said to have addressed the crowds in 1843.
+    historicalInfo: |
+      The church is said to stand on the site of an earlier Catholic church, and was dedicated to St Peter of Alexandria. The present building dates from 1776, with the nave, chancel and vestry added in the 1850s, though local tradition holds that the tower is the oldest part, possibly from the 1500s. It has been restored in recent years.
+
+      Just inside the main gate, on the left, is the tomb of Ensign Alexander Sutherland of the 69th Regiment, who was killed in a fall from his horse in 1831. His horse is said to be buried with him.
+
+      According to local tradition, Daniel O'Connell, the Liberator, spoke from the church steps as he passed through Bruff in 1843. He was on his way to one of his huge "Monster Meetings" in Charleville to demand repeal of the Act of Union. The crowds were so great that it took him more than half an hour to get through the town.
+
+      Inside, a memorial remembers John James Williamson, a local man who died of malaria in South Africa in 1897 while serving with the police there. In 1895 he took part in the Jameson Raid, the episode that is said to have inspired Rudyard Kipling's poem "If".
+    latitude: 52.474733
+    longitude: -8.548378
+    proximityRadius: 25
+    imageUrl: "https://www.buildingsofireland.ie/building-images-iiif/niah/images/survey_specific/original/21803027_1.jpg"
+    localImage: null
+
+  - id: de_lacy_castle_site
+    name: The De Lacys of Bruff
+    directions: |
+      Head for the bridge over the Morningstar River. As you cross, look across the river to the raised ground: that is the site of the De Lacy castle.
+    description: |
+      From the bridge, the raised ground across the river is the site of the 13th-century castle of the De Lacys, once the most powerful family in Bruff.
+    historicalInfo: |
+      The De Lacys were part of a great Anglo-Norman dynasty granted lands in south Limerick, and they built a castle and court here in the mid-1200s. Nothing of it can be seen today.
+
+      By the 1500s the family had thrown in their lot with the Gaelic and Anglo-Irish lords resisting English rule. Piers Lacy was a close ally of the Earl of Desmond in his rebellion of the 1580s, and he fought on through the Nine Years' War (1594–1603). On 6 April 1600 he led his men against the English garrison of Kilmallock, with heavy losses on both sides. He was later forced to abandon and burn his own castle, and he died in an ambush soon afterwards. Lord Mountjoy, who commanded the English forces, called him "the most dangerous rebel of Munster".
+
+      A later Pierce de Lacy fought in both sieges of Limerick, in 1650–51 and in 1691, and died during the second while commanding his troops, aged almost seventy. After the Williamite War, members of the family followed the Wild Geese into the armies of Europe, where many had distinguished military careers.
+    latitude: 52.474115
+    longitude: -8.549725
+    proximityRadius: 20
+    imageUrl: "https://www.buildingsofireland.ie/building-images-iiif/niah/images/survey_specific/original/21803028_1.jpg"
+    localImage: null
+
+  - id: the_grove
+    name: The Grove and Ringfort
+    directions: |
+      Continue over the bridge and turn right into the Grove, the riverside park.
+    description: |
+      Riverside park given to the people of Bruff in 1915, home to a fine early medieval ringfort at an old crossing point of the Morningstar River.
+    historicalInfo: |
+      The Earl of Limerick gave the Grove to the people of Bruff in 1915 for recreation. It is held by trustees and cared for by Limerick County Council and Bruff Tidy Towns. On the bank of the Morningstar River, it is full of trees, wildflowers and birdlife, and the dawn chorus here is unforgettable.
+
+      The Grove holds a fine ringfort. Ringforts date from the early medieval period, from around 1,500 years ago, and were the most common kind of farmstead in Ireland at the time. A ring of earthen bank and ditch, sometimes topped with a wooden palisade, protected the family and their animals. This one guarded a ford, a shallow point where the river could be crossed, and it is thought to be the high-status residence that gave Bruff its name.
+
+      The fort is linked with an 18th-century local poet who told of a beautiful fairy woman stepping out of the ringfort to speak to him as he walked by the river. Moved by her beauty and the place, he burst into song. His Irish verses were later put into English by James Clarence Mangan.
+    latitude: 52.474254
+    longitude: -8.551699
+    proximityRadius: 30
+    imageUrl: ""
+    localImage: null
+
+  - id: dean_cussen_school
+    name: Education in Bruff
+    directions: |
+      Leave the Grove and cross the road to Scoil Dean Cussen. Stop at the information panel at the front.
+    description: |
+      Scoil Dean Cussen, whose front gate and wall are all that remain of St Patrick's Monastery, the old Christian Brothers' school. The former FCJ convent stands behind.
+    historicalInfo: |
+      The pedestrian gate and wall in front of Scoil Dean Cussen are all that survive of St Patrick's Monastery, the former Christian Brothers' school. The Brothers came to Bruff in 1854 and left about forty years later, suddenly and amid controversy, after a dispute with the Bishop of Limerick. The De La Salle Brothers took their place in 1907 and stayed until 1973. Between them, the two orders taught generations of Bruff children. An information panel on the school wall tells the fuller story.
+
+      The tall building behind the school is the former convent of the Faithful Companions of Jesus (FCJ). The sisters arrived in 1856 and the convent was finished in 1859. For many years it was a girls' boarding school, until it closed in 2012, and it is now a campus of Limerick Football Club.
+
+      A statue in the corner of the school grounds remembers Dean Cussen, parish priest from 1840 to 1865. He worked tirelessly for education in Bruff and brought both the FCJ sisters and the Christian Brothers to the town in the 1850s.
+    latitude: 52.4738
+    longitude: -8.5508
+    proximityRadius: 25
+    imageUrl: ""
+    localImage: null
+
+  - id: carbery_arms
+    name: Former Carbery Arms Hotel
+    directions: |
+      From the Dean Cussen statue, use the pedestrian crossing, walk back towards the town and turn right just before the bridge. The Georgian terrace is the old Carbery Arms.
+    description: |
+      Georgian coaching inn of about 1800, once a stop for the Royal Mail coach and Bianconi's stagecoaches. Now three private houses.
+    historicalInfo: |
+      This terrace was built around 1800 as the Carbery Arms Hotel, owned by Lord Carbery. The Royal Mail coach stopped here, and it was a posting house on Charles Bianconi's stagecoach route between Cork and Limerick. Bianconi, an Italian who settled in Ireland, began running his coaches in 1815 and built the country's first public transport network.
+
+      Bruff's well-known horse fairs also drew visitors, and in the early 19th century agents of Napoleon stayed here while buying horses for the Emperor's army.
+
+      The building is now three private houses. The doorway of the largest, with its fine cobweb fanlight, still shows the quality of the old hotel.
+    latitude: 52.47394
+    longitude: -8.54928
+    proximityRadius: 15
+    imageUrl: "https://www.buildingsofireland.ie/building-images-iiif/niah/images/survey_specific/original/21803030_1.jpg"
+    localImage: null
+
+  - id: adelaide_school
+    name: Former Adelaide School
+    directions: |
+      Beside the Carbery Arms, opposite the second bridge, is the entrance to the former Adelaide School.
+    description: |
+      Gothic-style Church of Ireland school, opened in 1845 with a bequest from Queen Adelaide, that taught both Protestant and Catholic children. Now a private house.
+    historicalInfo: |
+      The school was begun in 1843 at the instigation of the Reverend Godfrey Massy, funded by a bequest from Queen Adelaide, widow of King William IV. It was designed by the architect James Pain and opened on 10 July 1845. Its gabled front and hood mouldings give it a Gothic Revival look.
+
+      By 1850 it had 83 Anglican and 140 Catholic pupils, all learning the "three Rs" of reading, writing and arithmetic, and orphans were given food. Reverend Massy's efforts to bring Bruff into the Anglican faith often put him at odds with the Catholic clergy. It remained a Church of Ireland school until the 1930s and is now a private house.
+    latitude: 52.4738
+    longitude: -8.5485
+    proximityRadius: 15
+    imageUrl: "https://www.buildingsofireland.ie/building-images-iiif/niah/images/survey_specific/original/21803038_1.jpg"
+    localImage: null
+
+  - id: the_park
+    name: The Park
+    directions: |
+      The green between the two bridges is the Park. The Kennedy trees face you as you go in.
+    description: |
+      Riverside green between the two bridges, once common grazing and a laundry spot. Caroline Kennedy and Sydney Lawford planted trees here in 2013.
+    historicalInfo: |
+      This green between the two bridges over the Morningstar River was once commonage, where townspeople grazed their cattle. In the river near the bridge, the women of Bruff used to gather to wash the family laundry, pounding it against flat stones in the stream bed with wooden beaters and catching up on the news of the town.
+
+      In June 2013 Caroline Kennedy planted a mountain ash here in memory of Lenore Quilty, a Fitzgerald cousin who led Bruff Tidy Towns for 25 years and had died the year before. Her cousin Sydney Lawford planted a second tree in honour of the Fitzgerald families. Both trees face you as you enter the park, beside two beds of "Kennedy Primroses" grown specially for the visit.
+    latitude: 52.47425
+    longitude: -8.5488
+    proximityRadius: 20
+    imageUrl: ""
+    localImage: null
+
+  - id: collins_well
+    name: "Collins Well, Chapel Lane"
+    directions: |
+      Walk back up Main Street and take Chapel Lane, the first turn on your right. Collins Well is about 150 metres down.
+    description: |
+      Restored town well at the end of Chapel Lane, one of Bruff's two main water sources before a piped supply arrived in 1927.
+    historicalInfo: |
+      Chapel Lane is the first road on the right as you walk back up the main street. It follows the bank of the river, whose old Irish name is said to mean dawn or daybreak, the origin of its English name, the Morning Star.
+
+      About 150 metres down the lane is Collins Well, named after Thomas Collins, an auctioneer who owned it. Until the town water supply was installed in 1927 it was one of Bruff's two main sources of water, and people came with horse and cart to fill churns here. The well has since been restored.
+
+      An early RIC barracks stood at the entrance to old Chapel Lane. The main building is now two private houses, but four small detention cells can still be seen behind it.
+    latitude: 52.4742
+    longitude: -8.5458
+    proximityRadius: 25
+    imageUrl: ""
+    localImage: null
+
   - id: bruff_gaa_grounds
     name: Bruff GAA Grounds
+    directions: |
+      Return to Main Street. Crawford's Lane is the next turn on your right, and the GAA grounds are a short walk along it.
     description: |
       Home to Bruff GAA club, one of Ireland's oldest GAA clubs founded in 1887. The grounds host hurling and Gaelic football matches and have witnessed over 135 years of competitive Irish sport, including county championship games.
     historicalInfo: |

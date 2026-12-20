@@ -97,3 +97,26 @@ export function isOutsideBoundary(lat, lon, boundary = BOUNDARY) {
     lon < boundary.CENTER_LON - halfWidthDeg
   );
 }
+
+/**
+ * Fill a title element and a body container with a tour intro/conclusion
+ * ({ title, body }, paragraphs separated by blank lines). Leaves both hidden
+ * when the section is missing.
+ */
+export function renderTourSection(section, titleEl, bodyEl) {
+  if (!section || !titleEl || !bodyEl) return;
+  titleEl.textContent = section.title;
+  bodyEl.replaceChildren(
+    ...section.body
+      .split(/\n\s*\n/)
+      .map((text) => text.trim())
+      .filter(Boolean)
+      .map((text) => {
+        const p = document.createElement('p');
+        p.textContent = text;
+        return p;
+      }),
+  );
+  titleEl.hidden = false;
+  bodyEl.hidden = false;
+}

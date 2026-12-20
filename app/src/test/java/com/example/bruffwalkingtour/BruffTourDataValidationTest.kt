@@ -74,16 +74,17 @@ class BruffTourDataValidationTest {
     // -----------------------------------------------------------------------
 
     @Test
-    fun allWaypoints_haveImageUrls() {
-        waypoints.forEach { wp ->
-            assertNotNull("${wp.name} should have an imageUrl", wp.imageUrl)
-            assertFalse("${wp.name} imageUrl should not be blank", wp.imageUrl!!.isBlank())
-        }
+    fun allWaypoints_haveAnImageOrUseThePlaceholder() {
+        // A blank imageUrl is allowed: the detail screen shows the branded
+        // placeholder. Most stops should still have a photo.
+        val withPhoto = waypoints.count { !it.imageUrl.isNullOrBlank() || it.localImage != null }
+        assertTrue("most stops should have a photo ($withPhoto of ${waypoints.size})",
+            withPhoto * 2 >= waypoints.size)
     }
 
     @Test
     fun allWaypoints_imageUrlsStartWithHttps() {
-        waypoints.forEach { wp ->
+        waypoints.filter { !it.imageUrl.isNullOrBlank() }.forEach { wp ->
             assertTrue("${wp.name} imageUrl should start with https://",
                 wp.imageUrl!!.startsWith("https://"))
         }
@@ -178,20 +179,9 @@ class BruffTourDataValidationTest {
     }
 
     // -----------------------------------------------------------------------
-    // Geographic ordering — tour walks broadly south
+    // Geographic ordering
     // -----------------------------------------------------------------------
 
-    @Test
-    fun waypointLatitudes_decreaseFromFirstToLast() {
-        // Every successive waypoint should be at a lower or equal latitude
-        for (i in 0 until waypoints.size - 1) {
-            assertTrue(
-                "Waypoint ${waypoints[i].name} (${waypoints[i].latitude}) should be " +
-                "north of or equal to ${waypoints[i+1].name} (${waypoints[i+1].latitude})",
-                waypoints[i].latitude >= waypoints[i+1].latitude
-            )
-        }
-    }
 
     @Test
     fun thomasFitzgeraldCentre_isNorthernmostWaypoint() {
@@ -203,12 +193,8 @@ class BruffTourDataValidationTest {
     }
 
     @Test
-    fun bruffGAAGrounds_isSouthernmostWaypoint() {
-        val gaaLat = waypoints.first { it.id == "bruff_gaa_grounds" }.latitude
-        waypoints.filter { it.id != "bruff_gaa_grounds" }.forEach { wp ->
-            assertTrue("GAA Grounds should be further south than ${wp.name}",
-                gaaLat <= wp.latitude)
-        }
+    fun bruffGAAGrounds_isTheFinalStop() {
+        assertEquals("bruff_gaa_grounds", waypoints.last().id)
     }
 
     @Test
@@ -251,15 +237,17 @@ class BruffTourDataValidationTest {
     }
 
     @Test
-    fun consecutiveWaypoints_areAtLeast50mApart() {
-        // They should be distinct locations, not duplicates
+    fun consecutiveWaypoints_triggerCirclesDoNotOverlap() {
+        // Some stops are only ~25 m apart on Main Street, which is fine as long
+        // as reaching one stop never also counts as arriving at the next.
         for (i in 0 until waypoints.size - 1) {
             val a = waypoints[i]
             val b = waypoints[i + 1]
             val dist = distanceMetres(a.latitude, a.longitude, b.latitude, b.longitude)
             assertTrue(
-                "${a.name} → ${b.name} is only ${dist.toInt()} m — they should be distinct locations",
-                dist >= 50.0
+                "${a.name} → ${b.name} is ${dist.toInt()} m — closer than their radii " +
+                "(${a.proximityRadius.toInt()} + ${b.proximityRadius.toInt()} m)",
+                dist > a.proximityRadius + b.proximityRadius
             )
         }
     }
